@@ -1,0 +1,612 @@
+/* ============================================================
+ * Dameosai Policies - Standalone Stylesheet (No Tailwind)
+ * Palette: Primary #0066FF | Hover #0052CC | Tint #EFF6FF
+ * Ink: #0A0A0A / #1F2937 / #475569 / #64748B
+ * Surface: #FFFFFF / #F8FAFC | Border: #E2E8F0
+ * ============================================================ */
+
+:root {
+    --brand-600: #0066ff;
+    --brand-700: #0052cc;
+    --brand-50: #eff6ff;
+    --ink-950: #0a0a0a;
+    --ink-800: #1e293b;
+    --ink-600: #475569;
+    --ink-500: #64748b;
+    --ink-400: #94a3b8;
+    --surface: #ffffff;
+    --surface-muted: #f8fafc;
+    --surface-banner: #f1f5f9;
+    --border: #e2e8f0;
+    --radius-card: 24px;
+    --radius-md: 12px;
+    --radius-pill: 999px;
+    --shadow-header: 0 8px 30px -12px rgba(15, 23, 42, 0.08);
+    --shadow-menu: 0 18px 40px -12px rgba(15, 23, 42, 0.16);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body.policies-body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Sreda', 'Roboto Slab', 'Inter', Arial, sans-serif;
+    background-color: var(--surface);
+    color: var(--ink-950);
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+}
+
+.policies-main {
+    flex: 1 0 auto;
+}
+
+/* ============================================================
+ * 1. Accessibility Skip Link
+ * ============================================================ */
+.site-skip-link {
+    position: fixed;
+    top: -100px;
+    left: 16px;
+    z-index: 999;
+    padding: 10px 18px;
+    border-radius: var(--radius-pill);
+    background-color: var(--brand-600);
+    color: var(--surface);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: top 0.18s ease;
+}
+
+.site-skip-link:focus {
+    top: 16px;
+}
+
+/* ============================================================
+ * 2. Sticky Header & Navigation (Same Dameosai SaaS Design)
+ * ============================================================ */
+.policies-header {
+    position: sticky;
+    top: 12px;
+    z-index: 50;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.policies-header-shell {
+    position: relative;
+    width: 100%;
+    max-width: 1280px;
+    min-height: 64px;
+    margin: 0 auto;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    background-color: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: var(--shadow-header);
+}
+
+.policies-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink-950);
+    transition: transform 0.14s ease;
+    flex-shrink: 0;
+}
+
+.policies-brand:active {
+    transform: scale(0.97);
+}
+
+.policies-brand-logo {
+    display: block;
+    height: 32px;
+    width: auto;
+    object-fit: contain;
+}
+
+.policies-brand-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background-color: var(--brand-600);
+    color: var(--surface);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 800;
+    box-shadow: 0 4px 10px -4px rgba(0, 102, 255, 0.55);
+}
+
+.policies-nav-desktop {
+    display: none;
+    align-items: center;
+    gap: 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--ink-600);
+}
+
+.policies-nav-link {
+    transition: color 0.15s ease;
+    white-space: nowrap;
+}
+
+.policies-nav-link:hover {
+    color: var(--brand-600);
+}
+
+.policies-nav-link.is-active {
+    color: var(--brand-600);
+    font-weight: 600;
+}
+
+.policies-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.policies-mobile-btn {
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--ink-800);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.policies-mobile-btn:hover {
+    background-color: var(--brand-50);
+    color: var(--brand-600);
+}
+
+.policies-nav-mobile {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 10px);
+    padding: 10px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    background-color: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-menu);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    z-index: 40;
+}
+
+.policies-nav-mobile[hidden] {
+    display: none;
+}
+
+.policies-mobile-link {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--ink-800);
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.policies-mobile-link:hover {
+    background-color: var(--surface-muted);
+    color: var(--brand-600);
+}
+
+.policies-mobile-link.is-active {
+    background-color: var(--brand-50);
+    color: var(--brand-600);
+    font-weight: 600;
+}
+
+/* ============================================================
+ * 3. Policy Page Banner & Content Card
+ * ============================================================ */
+.policy-hero {
+    padding: 72px 16px 64px;
+    text-align: center;
+    background-color: var(--surface-banner);
+    border-bottom: 1px solid var(--border);
+}
+
+.policy-hero-inner {
+    max-width: 896px;
+    margin: 0 auto;
+}
+
+.policy-eyebrow {
+    display: inline-block;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brand-600);
+}
+
+.policy-title {
+    margin: 10px 0 0;
+    font-size: clamp(2rem, 4vw, 2.65rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    color: var(--ink-950);
+}
+
+.policy-updated {
+    margin: 10px 0 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    color: var(--ink-500);
+}
+
+.policy-section {
+    padding: 64px 16px 80px;
+    background-color: var(--surface);
+}
+
+.policy-container {
+    max-width: 896px;
+    margin: 0 auto;
+}
+
+.policy-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    padding: 36px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    color: var(--ink-600);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.72;
+}
+
+.policy-block {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.policy-block h2,
+.policy-block h3 {
+    margin: 0;
+    font-family: 'Sreda', 'Roboto Slab', 'Inter', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--ink-950);
+}
+
+.policy-block p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--ink-600);
+}
+
+.policy-block strong {
+    font-weight: 600;
+    color: var(--ink-950);
+}
+
+.policy-block a {
+    color: var(--brand-600);
+    font-weight: 500;
+}
+
+.policy-block a:hover {
+    text-decoration: underline;
+}
+
+.policy-list {
+    margin: 2px 0 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.88rem;
+    color: var(--ink-600);
+}
+
+/* ============================================================
+ * 4. Footer (Same Dameosai Design + Faded Wordmark)
+ * ============================================================ */
+.policies-footer {
+    margin-top: auto;
+    background-color: var(--surface-muted);
+    color: var(--ink-950);
+    border-top: 1px solid var(--border);
+    padding: 64px 16px 40px;
+    font-family: 'Inter', sans-serif;
+}
+
+.policies-footer-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.policies-contact-strip {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-bottom: 48px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+}
+
+.policies-contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.policies-contact-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-md);
+    background-color: rgba(0, 102, 255, 0.1);
+    color: var(--brand-600);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.policies-contact-label {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-400);
+}
+
+.policies-contact-value {
+    margin: 3px 0 0;
+    display: block;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--ink-800);
+    word-break: break-word;
+}
+
+a.policies-contact-value:hover {
+    color: var(--brand-600);
+}
+
+.policies-footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+}
+
+.policies-footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.policies-footer-title {
+    margin: 0;
+    font-family: 'Sreda', 'Roboto Slab', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ink-950);
+}
+
+.policies-footer-desc {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: var(--ink-500);
+}
+
+.policies-social-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 1.15rem;
+    color: var(--ink-500);
+}
+
+.policies-social-row a:hover {
+    color: var(--brand-600);
+}
+
+.policies-footer-heading {
+    margin: 0 0 14px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-950);
+}
+
+.policies-footer-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.86rem;
+    color: var(--ink-600);
+}
+
+.policies-footer-list a:hover {
+    color: var(--brand-600);
+}
+
+.policies-footer-bottom {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    font-size: 0.78rem;
+    color: var(--ink-500);
+    text-align: center;
+}
+
+.policies-footer-bottom p {
+    margin: 0;
+}
+
+.policies-footer-bottom a:hover {
+    color: var(--brand-600);
+}
+
+.policies-bottom-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 18px;
+}
+
+.policies-wordmark-wrap {
+    margin-top: 36px;
+    padding-top: 16px;
+    overflow: hidden;
+    text-align: center;
+}
+
+.policies-wordmark {
+    font-family: 'Sreda', 'Roboto Slab', 'Inter', sans-serif;
+    font-size: clamp(3.6rem, 14vw, 11rem);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    user-select: none;
+    background: linear-gradient(180deg, rgba(29, 78, 216, 0.22) 0%, rgba(15, 23, 42, 0.08) 55%, transparent 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* ============================================================
+ * 5. Responsive Breakpoints & Reduced Motion
+ * ============================================================ */
+@media (min-width: 640px) {
+    .policy-card {
+        padding: 48px 52px;
+    }
+
+    .policies-footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 768px) {
+    .policies-nav-desktop {
+        display: flex;
+    }
+
+    .policies-mobile-btn {
+        display: none;
+    }
+
+    .policies-contact-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .policies-footer-grid {
+        grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    }
+
+    .policies-footer-bottom {
+        flex-direction: row;
+        text-align: left;
+    }
+}
+
+@media (min-width: 1024px) {
+    .policies-header {
+        padding: 0 32px;
+    }
+
+    .policies-header-shell {
+        padding: 12px 32px;
+    }
+
+    .policy-hero {
+        padding: 84px 24px 72px;
+    }
+
+    .policy-section {
+        padding: 72px 24px 92px;
+    }
+}
+
+/* Graceful AOS fallback when JS fails or reduced motion is preferred */
+html.aos-fallback [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+
+    [data-aos] {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
