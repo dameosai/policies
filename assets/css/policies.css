@@ -483,6 +483,63 @@ a.policies-contact-value:hover {
     color: var(--brand-600);
 }
 
+.policies-subscribe-desc {
+    margin: 0 0 14px;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: var(--ink-500);
+}
+
+.policies-subscribe-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.policies-subscribe-input {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid #e0e0e0;
+    background-color: var(--surface);
+    color: var(--ink-950);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.86rem;
+    outline: none;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.policies-subscribe-input::placeholder {
+    color: var(--ink-500);
+}
+
+.policies-subscribe-input:focus {
+    border-color: var(--brand-600);
+    box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.12);
+}
+
+.policies-subscribe-btn {
+    width: 100%;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 12px;
+    background-color: var(--brand-600);
+    color: var(--surface);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.16s ease, transform 0.12s ease;
+}
+
+.policies-subscribe-btn:hover {
+    background-color: var(--brand-700);
+}
+
+.policies-subscribe-btn:active {
+    transform: scale(0.98);
+}
+
 .policies-footer-bottom {
     margin-top: 40px;
     padding-top: 24px;
@@ -562,7 +619,7 @@ a.policies-contact-value:hover {
     }
 
     .policies-footer-grid {
-        grid-template-columns: 1.4fr 1fr 1fr 1fr;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
     }
 
     .policies-footer-bottom {

@@ -3,8 +3,9 @@ declare(strict_types=1);
 
 /* ============================================================
  * Dameosai Policies - Global Footer Partial (No Tailwind)
- * Same visual design as Dameosai footer, without cart, profile,
- * or checkout modals. Links use SITE_URL & POLICIES_SITE_URL.
+ * Matches Dameosai's exact 5-column footer layout (contact strip,
+ * services, company, portals, subscribe form, policy links,
+ * ownership credit, and faded wordmark) using env-driven URLs.
  * ============================================================ */
 require_once __DIR__ . '/helper.php';
 
@@ -18,10 +19,11 @@ $footer_contact_phone   = trim((string) ($global_settings['contact_phone'] ?? ''
 ?>
     </main>
 
-    <!-- Footer Section -->
+    <!-- Footer Section (Exact Dameosai Layout) -->
     <footer class="policies-footer" data-aos="fade-up">
         <div class="policies-footer-inner">
             <?php if ($footer_contact_address !== '' || $footer_contact_email !== '' || $footer_contact_phone !== ''): ?>
+            <!-- Business Contact Strip -->
             <div class="policies-contact-strip">
                 <?php if ($footer_contact_address !== ''): ?>
                     <div class="policies-contact-item">
@@ -59,8 +61,9 @@ $footer_contact_phone   = trim((string) ($global_settings['contact_phone'] ?? ''
             </div>
             <?php endif; ?>
 
+            <!-- 5-Column Footer Grid -->
             <div class="policies-footer-grid">
-                <!-- Branding -->
+                <!-- 1. Branding & Social Links -->
                 <div class="policies-footer-brand">
                     <h3 class="policies-footer-title"><?php echo h($site_name); ?></h3>
                     <?php if ($footer_desc !== ''): ?>
@@ -77,28 +80,27 @@ $footer_contact_phone   = trim((string) ($global_settings['contact_phone'] ?? ''
                     <?php endif; ?>
                 </div>
 
-                <!-- Legal & Policies Links (Env-Driven) -->
+                <!-- 2. Our Services (From DB navigation_menus) -->
                 <div>
-                    <h4 class="policies-footer-heading">Legal &amp; Policies</h4>
+                    <h4 class="policies-footer-heading">Our Services</h4>
                     <ul class="policies-footer-list">
-                        <?php foreach ($policy_links as $item): ?>
-                            <li><a href="<?php echo h($item['url']); ?>"><?php echo h($item['label']); ?></a></li>
+                        <?php foreach ($footer_services as $menu): ?>
+                            <li><a href="<?php echo h(policies_resolve_menu_url((string) $menu['url'])); ?>"><?php echo h((string) $menu['label']); ?></a></li>
                         <?php endforeach; ?>
                     </ul>
                 </div>
 
-                <!-- Main Site Links (Env-Driven) -->
+                <!-- 3. Company (From DB navigation_menus) -->
                 <div>
                     <h4 class="policies-footer-heading">Company</h4>
                     <ul class="policies-footer-list">
-                        <li><a href="<?php echo h($main_url); ?>">Home</a></li>
-                        <li><a href="<?php echo h(main_site_url('about')); ?>">About</a></li>
-                        <li><a href="<?php echo h(main_site_url('services')); ?>">Services</a></li>
-                        <li><a href="<?php echo h(main_site_url('contact')); ?>">Contact</a></li>
+                        <?php foreach ($footer_company as $menu): ?>
+                            <li><a href="<?php echo h(policies_resolve_menu_url((string) $menu['url'])); ?>"><?php echo h((string) $menu['label']); ?></a></li>
+                        <?php endforeach; ?>
                     </ul>
                 </div>
 
-                <!-- Company Portals -->
+                <!-- 4. Company Portals -->
                 <div>
                     <h4 class="policies-footer-heading">Company Portals</h4>
                     <ul class="policies-footer-list">
@@ -107,8 +109,19 @@ $footer_contact_phone   = trim((string) ($global_settings['contact_phone'] ?? ''
                         <li><a href="https://pms.dameosai.com" target="_blank" rel="noopener noreferrer">DameosPMS</a></li>
                     </ul>
                 </div>
+
+                <!-- 5. Subscribe Form (Posts to Main Site /subscribe) -->
+                <div>
+                    <h4 class="policies-footer-heading">Subscribe</h4>
+                    <p class="policies-subscribe-desc">Stay updated with our latest news and offers.</p>
+                    <form id="footer-subscribe-form" action="<?php echo h(main_site_url('subscribe')); ?>" method="POST" class="policies-subscribe-form">
+                        <input type="email" name="email" placeholder="Your email address" class="policies-subscribe-input" required />
+                        <button type="submit" class="policies-subscribe-btn">Subscribe</button>
+                    </form>
+                </div>
             </div>
 
+            <!-- Bottom Legal & Copyright Row -->
             <div class="policies-footer-bottom">
                 <p>
                     &copy; <span id="policies-year"><?php echo date('Y'); ?></span>
