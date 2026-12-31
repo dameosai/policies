@@ -147,16 +147,11 @@ if (function_exists('get_db_connection')) {
     try {
         $adminPdo        = get_db_connection('admin');
         $global_settings = $adminPdo->query('SELECT setting_key, setting_value FROM settings')->fetchAll(PDO::FETCH_KEY_PAIR) ?: [];
+        $social_links    = $adminPdo->query('SELECT name, url, icon FROM social_links ORDER BY sort_order ASC, id ASC')->fetchAll() ?: [];
+        $footer_services = $adminPdo->query("SELECT label, url FROM navigation_menus WHERE position = 'footer_services' ORDER BY sort_order ASC, id ASC")->fetchAll() ?: [];
+        $footer_company  = $adminPdo->query("SELECT label, url FROM navigation_menus WHERE position = 'footer_company' ORDER BY sort_order ASC, id ASC")->fetchAll() ?: [];
     } catch (Throwable $e) {
-        // Fail silently if admin DB is temporarily unavailable.
-    }
-    try {
-        $pdo             = get_db_connection('dai');
-        $social_links    = $pdo->query('SELECT name, url, icon FROM social_links ORDER BY sort_order ASC, id ASC')->fetchAll() ?: [];
-        $footer_services = $pdo->query("SELECT label, url FROM navigation_menus WHERE position = 'footer_services' ORDER BY sort_order ASC, id ASC")->fetchAll() ?: [];
-        $footer_company  = $pdo->query("SELECT label, url FROM navigation_menus WHERE position = 'footer_company' ORDER BY sort_order ASC, id ASC")->fetchAll() ?: [];
-    } catch (Throwable $e) {
-        // Fail silently on public policy pages if DB is temporarily unavailable.
+        // Fail silently on public policy pages if admin DB is temporarily unavailable.
     }
 }
 
