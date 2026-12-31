@@ -87,61 +87,52 @@ if (!function_exists('policies_current_slug')) {
 }
 
 /* ============================================================
- * 4. Dynamic Policy Navigation Links (From Root Policy Files)
+ * 4. DB-Managed Policy Navigation Links (`admin_db.policies`)
  * ============================================================ */
 if (!function_exists('policies_nav_links')) {
     /**
+     * Loads navbar/footer policy links strictly from the `policies` table in admin DB.
      * @return array<int, array{slug: string, label: string, url: string}>
      */
     function policies_nav_links(): array
     {
-        $labels = [
-            'privacy-policy'     => 'Privacy Policy',
-            'term-and-condition' => 'Terms & Conditions',
-            'refund-policy'      => 'Refund Policy',
-            'cookies'            => 'Cookie Policy',
-            'account-deletion'   => 'Account Deletion',
-        ];
+        if (!function_exists('get_db_connection')) {
+            return [];
+        }
 
-        $root  = dirname(__DIR__, 2);
-        $items = [];
+        try {
+            $rows = get_db_connection('admin')
+                ->query('SELECT slug, title FROM policies WHERE is_published = 1 AND show_in_nav = 1 ORDER BY sort_order ASC, id ASC')
+                ->fetchAll(PDO::FETCH_ASSOC);
 
-        foreach ($labels as $slug => $label) {
-            if (is_file($root . DIRECTORY_SEPARATOR . $slug . '.php')) {
+            $items = [];
+            foreach ($rows as $row) {
+                $slug  = trim((string) ($row['slug'] ?? ''));
+                $title = trim((string) ($row['title'] ?? ''));
+                if ($slug === '' || $title === '') {
+                    continue;
+                }
                 $items[] = [
                     'slug'  => $slug,
-                    'label' => $label,
+                    'label' => $title,
                     'url'   => policies_base_url($slug),
                 ];
             }
+            return $items;
+        } catch (Throwable $e) {
+            return [];
         }
-
-        // Minor: Include any future policy *.php files added to policies/ automatically.
-        $files = glob($root . DIRECTORY_SEPARATOR . '*.php') ?: [];
-        sort($files);
-        foreach ($files as $file) {
-            $slug = strtolower(basename($file, '.php'));
-            if ($slug === 'index' || isset($labels[$slug])) {
-                continue;
-            }
-            $items[] = [
-                'slug'  => $slug,
-                'label' => ucwords(str_replace(['-', '_'], ' ', $slug)),
-                'url'   => policies_base_url($slug),
-            ];
-        }
-
-        return $items;
     }
 }
 
 /* ============================================================
- * 5. Optional Safe Read of Public Settings, Social Links & Footer Menus
+ * 5. Safe Read of Public Settings, Social Links & Footer Menus (admin_db)
  * ============================================================ */
 $global_settings = [];
 $social_links    = [];
 $footer_services = [];
 $footer_company  = [];
+$footer_portals  = [];
 
 if (function_exists('get_db_connection')) {
     try {
@@ -150,6 +141,7 @@ if (function_exists('get_db_connection')) {
         $social_links    = $adminPdo->query('SELECT name, url, icon FROM social_links ORDER BY sort_order ASC, id ASC')->fetchAll() ?: [];
         $footer_services = $adminPdo->query("SELECT label, url FROM navigation_menus WHERE position = 'footer_services' ORDER BY sort_order ASC, id ASC")->fetchAll() ?: [];
         $footer_company  = $adminPdo->query("SELECT label, url FROM navigation_menus WHERE position = 'footer_company' ORDER BY sort_order ASC, id ASC")->fetchAll() ?: [];
+        $footer_portals  = $adminPdo->query("SELECT label, url FROM navigation_menus WHERE position = 'footer_portals' ORDER BY sort_order ASC, id ASC")->fetchAll() ?: [];
     } catch (Throwable $e) {
         // Fail silently on public policy pages if admin DB is temporarily unavailable.
     }

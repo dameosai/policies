@@ -100,13 +100,13 @@ $footer_contact_phone   = trim((string) ($global_settings['contact_phone'] ?? ''
                     </ul>
                 </div>
 
-                <!-- 4. Company Portals -->
+                <!-- 4. Company Portals (From DB navigation_menus: footer_portals) -->
                 <div>
                     <h4 class="policies-footer-heading">Company Portals</h4>
                     <ul class="policies-footer-list">
-                        <li><a href="https://lms.dameosai.com" target="_blank" rel="noopener noreferrer">DameosLMS</a></li>
-                        <li><a href="https://mail.dameosai.com" target="_blank" rel="noopener noreferrer">Dameosmail</a></li>
-                        <li><a href="https://pms.dameosai.com" target="_blank" rel="noopener noreferrer">DameosPMS</a></li>
+                        <?php foreach ($footer_portals as $menu): ?>
+                            <li><a href="<?php echo h(policies_resolve_menu_url((string) $menu['url'])); ?>" target="_blank" rel="noopener noreferrer"><?php echo h((string) $menu['label']); ?></a></li>
+                        <?php endforeach; ?>
                     </ul>
                 </div>
 
