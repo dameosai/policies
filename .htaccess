@@ -22,7 +22,6 @@ Options -Indexes -MultiViews
 ErrorDocument 401 https://dameosai.com/system/errors/401
 ErrorDocument 403 https://dameosai.com/system/errors/403
 ErrorDocument 404 https://dameosai.com/system/errors/404
-ErrorDocument 419 https://dameosai.com/system/errors/419
 ErrorDocument 429 https://dameosai.com/system/errors/429
 ErrorDocument 500 https://dameosai.com/system/errors/500
 ErrorDocument 503 https://dameosai.com/system/errors/503
